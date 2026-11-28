@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Faizah | Portofolio UI/UX</title>
+    <meta name="description" content="Portofolio desain UI/UX Faizah." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #1d1c1b;
+        --ink-soft: #2a2928;
+        --paper: #f4f3f0;
+        --muted-dark: #a9a7a2;
+        --muted-light: #6a6863;
+        --orange: #f26a1b;
+        --orange-hover: #d95a10;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+        line-height: 1.1;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--orange);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        width: min(1240px, 100% - 40px);
+        margin-inline: auto;
+      }
+
+      /* ---------- Hero (hitam) ---------- */
+      .hero {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 28px 0 96px;
+      }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 96px;
+        font-weight: 500;
+      }
+      .nav a {
+        text-decoration: none;
+      }
+      .nav .links {
+        display: flex;
+        gap: 24px;
+        color: var(--muted-dark);
+      }
+      .nav .links a:hover {
+        color: var(--paper);
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 8vw, 5.6rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        max-width: 14ch;
+      }
+      .hero p {
+        margin-top: 24px;
+        max-width: 52ch;
+        color: var(--muted-dark);
+        font-size: 1.1rem;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--orange);
+        color: var(--ink);
+        font-weight: 500;
+        text-decoration: none;
+        padding: 12px 26px;
+        border-radius: 999px;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .btn:hover {
+        background: var(--orange-hover);
+      }
+      .hero .btn {
+        margin-top: 36px;
+      }
+
+      /* ---------- Karya (putih) ---------- */
+      .work {
+        padding: 96px 0;
+      }
+      .work h2 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        letter-spacing: -0.02em;
+      }
+      .work .sub {
+        color: var(--muted-light);
+        margin-top: 8px;
+      }
+
+      /* Slider: kartu berjajar ke samping, digeser dengan tombol panah atau swipe */
+      .carousel {
+        position: relative;
+        margin-top: 48px;
+        container-type: inline-size;
+        --gap: 28px;
+        --cols: 3; /* jumlah kartu yang terlihat penuh sekaligus */
+        --card-w: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
+      }
+
+      .track {
+        display: flex;
+        gap: var(--gap);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        padding: 4px 0 8px;
+      }
+      .track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .card {
+        flex: 0 0 var(--card-w);
+        scroll-snap-align: start;
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .thumb {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background-color: var(--ink-soft);
+        background-size: cover;
+        background-position: center;
+        display: grid;
+        place-items: center;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 4rem;
+        font-weight: 700;
+        color: #3a3836;
+      }
+
+      .thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Tulisan "Lihat" muncul saat kartu di-hover atau difokuskan.
+       Seluruh area gambar bisa diklik. */
+      .thumb .overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(29, 28, 27, 0.5);
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .card:hover .overlay,
+      .card:focus-within .overlay {
+        opacity: 1;
+      }
+
+      .thumb .overlay a {
+        color: var(--paper);
+        font-family: "DM Sans", system-ui, sans-serif;
+        font-size: 1.15rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+      }
+      .thumb .overlay a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      .thumb .overlay a:focus-visible {
+        outline: none;
+      }
+      .thumb .overlay a:focus-visible::after {
+        outline: 3px solid var(--orange);
+        outline-offset: -3px;
+      }
+
+      .info {
+        padding: 20px 22px 24px;
+      }
+      .info h3 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .info p {
+        color: var(--muted-dark);
+        font-size: 0.95rem;
+        margin-top: 8px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .tags span {
+        font-size: 0.8rem;
+        padding: 3px 12px;
+        border: 1px solid #55524f;
+        border-radius: 999px;
+        color: var(--muted-dark);
+      }
+
+      /* Tombol panah kiri (putih) dan kanan (oranye) */
+      .arrow {
+        position: absolute;
+        /* sejajar dengan tengah gambar kartu (tinggi gambar = 3/4 lebar kartu) */
+        top: calc(var(--card-w) * 0.375 + 4px);
+        transform: translateY(-50%);
+        z-index: 2;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        box-shadow: 0 2px 10px rgba(29, 28, 27, 0.2);
+        transition:
+          background 0.2s,
+          color 0.2s,
+          opacity 0.2s;
+      }
+      .arrow svg {
+        width: 20px;
+        height: 20px;
+      }
+      .arrow.prev {
+        left: -22px;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+      }
+      .arrow.prev:hover:not(:disabled) {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .arrow.next {
+        right: -22px;
+        background: var(--orange);
+        color: var(--ink);
+        border: 1.5px solid var(--orange);
+      }
+      .arrow.next:hover:not(:disabled) {
+        background: var(--orange-hover);
+        border-color: var(--orange-hover);
+      }
+      .arrow:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      /* Layar lebih sempit: panah masuk ke dalam, dan jumlah kartu dikurangi agar tetap penuh */
+      @media (max-width: 1320px) {
+        .arrow.prev {
+          left: 8px;
+        }
+        .arrow.next {
+          right: 8px;
+        }
+      }
+      @media (max-width: 900px) {
+        .carousel {
+          --cols: 2;
+        }
+      }
+      @media (max-width: 600px) {
+        .carousel {
+          --cols: 1;
+        }
+      }
+
+      /* Di layar sentuh (HP) tidak ada hover, jadi tulisan Lihat selalu terlihat */
+      @media (hover: none) {
+        .thumb .overlay {
+          opacity: 1;
+          background: linear-gradient(to top, rgba(29, 28, 27, 0.85), transparent 55%);
+          place-items: end start;
+          padding: 16px;
+        }
+      }
+
+      /* ---------- Kontak (hitam) ---------- */
+      .contact {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 80px 0 40px;
+      }
+      .contact h2 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        letter-spacing: -0.02em;
+        max-width: 18ch;
+      }
+      .contact p {
+        color: var(--muted-dark);
+        margin-top: 12px;
+      }
+      .contact .btn {
+        margin-top: 28px;
+      }
+      .contact .social {
+        display: flex;
+        gap: 24px;
+        margin-top: 28px;
+        color: var(--muted-dark);
+      }
+      .contact .social a:hover {
+        color: var(--paper);
+      }
+      footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid #3a3836;
+        color: var(--muted-dark);
+        font-size: 0.9rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html,
+        .track {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="nav">
+          <a href="#top"><strong>Faizah</strong></a>
+          <div class="links">
+            <a href="#karya">Karya</a>
+            <a href="#kontak">Kontak</a>
+          </div>
+        </nav>
+        <h1 id="top">Merancang antarmuka yang bersih, rapi, dan mudah digunakan.</h1>
+        <p>Saya Faizah, UI/UX designer. Di sini ada kumpulan proyek desain saya, lengkap dengan file Figma-nya.</p>
+        <a class="btn" href="#karya">Lihat karya</a>
+      </div>
+    </header>
+
+    <main class="work" id="karya">
+      <div class="wrap">
+        <h2>Karya</h2>
+        <p class="sub">Arahkan kursor ke kartu, lalu klik Lihat untuk membuka file Figma.</p>
+
+        <div class="carousel">
+          <button class="arrow prev" type="button" aria-label="Geser ke kiri">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+
+          <div class="track" id="track" tabindex="0" role="region" aria-label="Daftar proyek">
+            <article class="card">
+              <div class="thumb">
+                <img src="images/Booking Travel Cover.jpg" alt="" />
+                <div class="overlay"><a href="https://www.figma.com/design/gpCMkFz9zuAI2nwOSEnMMs/Travel-Booking-Website?node-id=0-1&t=Y7HJn2V4mDTjrmco-1" target="_blank" rel="noopener">Lihat</a></div>
+              </div>
+              <div class="info">
+                <h3>Travel Booking Website</h3>
+                <p>Website agen wisata untuk menjelajahi destinasi Indonesia, dari memilih tujuan sampai memesan tur.</p>
+                <div class="tags"><span>Website</span><span>UI Design</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb">
+                <img src="images/cover redesign klinik dr ranny.jpg" alt="" />
+                <div class="overlay"><a href="https://www.figma.com/design/QUeXq2PWIhSVQL1MSMb1Hx/Redisign-Klinik-Dr-Ranny--Dibimbing?node-id=0-1&t=nX8fXbvApSeH3133-1" target="_blank" rel="noopener">Lihat</a></div>
+              </div>
+              <div class="info">
+                <h3>Redesign Klinik Dr. Ranny</h3>
+                <p>Redesign tampilan website Klinik Dr. Ranny agar lebih bersih, mudah dipindai, dan meyakinkan bagi calon pasien.</p>
+                <div class="tags"><span>Website</span><span>Mobile</span><span>Wireframing</span><span>Hi-fi</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb">
+                <img src="images/Cover Fashion E-commerce.jpg" alt="" />
+                <div class="overlay"><a href="https://www.figma.com/design/crsM5OkXuE1c4BmynT79Pk/Mini-Task-Short-Class--Wireframing-in-UIUX-Design---MySkill?node-id=0-1&t=8AhF3QgJTUlG72vc-1" target="_blank" rel="noopener">Lihat</a></div>
+              </div>
+              <div class="info">
+                <h3>Fashion E-Commerce</h3>
+                <p>Merancang antarmuka aplikasi fashion e-commerce dari tahap Lo-Fi ke Hi-Fi untuk menyederhanakan alur pilih produk, checkout, hingga pelacakan pesanan.</p>
+                <div class="tags"><span>Lo-fi</span><span>Hi-fi</span><span>Mobile</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb">
+                <img src="images/ReLoopy Cover .jpg" alt="" />
+                <div class="overlay"><a href="https://www.figma.com/design/R25jMOVbrJCVFuO7ri8kfT/Smart-City-Project?node-id=0-1&t=qj2EnKK0w8NbNKR8-1" target="_blank" rel="noopener">Lihat</a></div>
+              </div>
+              <div class="info">
+                <h3>ReLoopy</h3>
+                <p>Merancang UI/UX aplikasi mobile jual beli prelove, dengan fokus pada fitur penjualan yang praktis dan mudah dipahami.</p>
+                <div class="tags"><span>UI Design</span><span>Hi-fi</span><span>Mobile</span></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="thumb">
+                <img src="images/Cover Shoporio.jpg" alt="" />
+                <div class="overlay"><a href="https://www.figma.com/design/UgeJduAjhRr2Puq8X0IJ9J/Special-Skill---Intensive-Class?node-id=0-1&t=gahDRQ8keFOzC12C-1" target="_blank" rel="noopener">Lihat</a></div>
+              </div>
+              <div class="info">
+                <h3>Shoporia</h3>
+                <p>Merancang fondasi low-fidelity wireframe website fashion e-commerce Shoporia dengan fokus pada hierarki konten yang jelas.</p>
+                <div class="tags"><span>Wireframing</span><span>Website</span></div>
+              </div>
+            </article>
+          </div>
+
+          <button class="arrow next" type="button" aria-label="Geser ke kanan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <section class="contact" id="kontak">
+      <div class="wrap">
+        <h2>Punya proyek atau lowongan untuk saya?</h2>
+        <p>Hubungi saya lewat email atau media sosial di bawah.</p>
+        <a class="btn" href="https://mail.google.com/mail/?view=cm&to=faizah.hub@gmail.com">Kirim email</a>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/faizah-198692358/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/_faizah29?gwpx=MXhoaXJ1NXZhZDhwdg==" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/6287822308146" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <footer>© 2026 Faizah</footer>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        var track = document.getElementById("track");
+        var prev = document.querySelector(".arrow.prev");
+        var next = document.querySelector(".arrow.next");
+        if (!track || !prev || !next) return;
+
+        function step() {
+          var card = track.querySelector(".card");
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 28;
+          return card.getBoundingClientRect().width + gap;
+        }
+        function update() {
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+        }
+
+        prev.addEventListener("click", function () {
+          track.scrollBy({ left: -step() });
+        });
+        next.addEventListener("click", function () {
+          track.scrollBy({ left: step() });
+        });
+        track.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      })();
+    </script>
+  </body>
+</html>
